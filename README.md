@@ -1,23 +1,25 @@
-# Habit Streak (Flutter)
+# Habit Streak · Material 3 Expressive
 
-A minimal cross-platform **Android + iOS** habit tracker built to prove out a **phone-only** Flutter development workflow (no computer required) using GitHub Actions.
+A cross-platform Flutter habit tracker upgraded with **Material Design 3 Expressive** for Android (while keeping iOS CI green) and a **Fidala** adaptive/monochrome launcher icon.
 
-## Features
-- Add, check off, and delete daily habits with undo
-- Active streak tracking & 7-day completion strip
-- Local persistence via `shared_preferences` (data stays saved across restarts)
-- Built-in `ChangeNotifier` state management
-- Adaptive Material 3 (Android) and Cupertino touches (iOS)
+## Highlights (v2.0.0)
+- **M3 Expressive design system:** `DynamicSchemeVariant.expressive`, official `Springs`, `MaterialShapes` morphing avatars, `MaterialShapeBorder`, `LoadingIndicator.contained`, native `*Emphasized` typography tokens, and tonal `surfaceContainer*` contrast across light & dark themes.
+- **Material You on Android 12+:** Live wallpaper dynamic color (`dynamic_color`) with habit accent harmonization, plus 5 curated seed palettes and High Contrast toggle.
+- **Expressive components:** Flowing `WavyCircularProgressIndicator` & `WavyLinearProgressIndicator`, `ConnectedButtonGroup`, `FloatingNavToolbar`, `ExpressiveFabMenu`, segmented grouped cards (`24dp` outer / `6dp` inner / `3dp` gap), and a confetti burst at 100%.
+- **4 full destinations:**
+  - **Today:** Wavy hero progress card, 7-day backfill strip, mood check-in chips, time-of-day filter, countable habits, swipe-right to check/increment, swipe-left to delete with Undo.
+  - **Calendar:** Interactive monthly heatmap with habit filters and tap-to-toggle daily logs.
+  - **Insights:** `7D / 30D / 90D` bento metrics, weekly pill bar chart, `MaterialShapes` milestones, and per-habit wavy progress.
+  - **You:** Theme mode, wallpaper color, high contrast, palettes, haptics, demo history loader, JSON backup copy, and starter reset.
+- **Android polish:** Edge-to-edge system bars, predictive back gesture support, and **Fidala** adaptive + monochrome Material You launcher icon (`flutter_launcher_icons`).
 
 ## Automated CI & Downloads
 Every push to `main` runs `.github/workflows/flutter.yml`:
 1. **Analyze & Test** (`ubuntu-latest`): `flutter analyze` and `flutter test`
-2. **Build Android APK** (`ubuntu-latest`): builds an `arm64-v8a` release APK and updates the rolling **`latest` GitHub Release**
-3. **Verify iOS Build** (`macos-latest`): runs `flutter build ios --release --no-codesign` to verify iOS compatibility without a Mac or Apple Developer account
+2. **Build Android APK** (`ubuntu-latest`): builds a clean `arm64-v8a` split APK, verifies `zipalign`, `apksigner` (`v2 + v3`), `aapt2`, and ABIs, and updates the rolling **`latest` GitHub Release**
+3. **Verify iOS Build** (`macos-latest`): `flutter build ios --release --no-codesign`
 
 ### Install on Motorola Moto G15
-1. Open the repository's **Releases** page on your phone browser and select **Latest Build**.
+1. Open the repository's **Releases** page and select **Latest Build**.
 2. Tap `habit-streak-arm64.apk` to download directly (no unzipping needed).
-3. Open the downloaded file and allow installing from your browser/Files app if prompted.
-
-> Note: Test builds use Flutter's default debug signing key for easy sideloading. Before publishing to Google Play, configure a release keystore in GitHub Secrets.
+3. Open it to install/update.

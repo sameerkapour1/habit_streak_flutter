@@ -9,6 +9,8 @@ class HabitStorage {
       : _prefsFuture = prefsFuture ?? SharedPreferences.getInstance();
 
   static const String storageKey = 'habit_streak.habits.v1';
+  static const String moodsKey = 'habit_streak.moods.v1';
+  static const String settingsKey = 'habit_streak.settings.v1';
 
   final Future<SharedPreferences> _prefsFuture;
 
@@ -32,5 +34,59 @@ class HabitStorage {
     final prefs = await _prefsFuture;
     final encoded = jsonEncode(habits.map((h) => h.toJson()).toList());
     await prefs.setString(storageKey, encoded);
+  }
+
+  Future<Map<String, DailyMood>> loadMoods() async {
+    final prefs = await _prefsFuture;
+    final raw = prefs.getString(moodsKey);
+    if (raw == null) return <String, DailyMood>{};
+
+    final decoded = jsonDecode(raw);
+    if (decoded is! Map) return <String, DailyMood>{};
+
+    final moods = <String, DailyMood>{};
+    for (final entry in decoded.entries) {
+      if (entry.key is String && entry.value is String) {
+        final mood = DailyMood.fromName(entry.value as String);
+        if (mood != null) moods[entry.key as String] = mood;
+      }
+    }
+    return moods;
+  }
+
+  Future<void> saveMoods(Map<String, DailyMood> moods) async {
+    final prefs = await _prefsFuture;
+    final raw = {for (final entry in moods.entries) entry.key: entry.value.name};
+    await prefs.setString(moodsKey, jsonEncode(raw));
+  }
+
+  Future<AppSettings> loadSettings() async {
+    final prefs = await _prefsFuture;
+    final raw = prefs.getString(settingsKey);
+    if (raw == null) return const AppSettings();
+
+    final decoded = jsonDecode(raw);
+    if (decoded is! Map<String, dynamic>) return const AppSettings();
+    return AppSettings.fromJson(decoded);
+  }
+
+  Future<void> saveSettings(AppSettings settings) async {
+    final prefs = await _prefsFuture;
+    await prefs.setString(settingsKey, jsonEncode(settings.toJson()));
+  }
+
+  String exportBackupJson({
+    required List<Habit> habits,
+    required Map<String, DailyMood> moods,
+    required AppSettings settings,
+  }) {
+    final payload = {
+      'schemaVersion': 2,
+      'exportedAt': DateTime.now().toIso8601String(),
+      'settings': settings.toJson(),
+      'moods': {for (final entry in moods.entries) entry.key: entry.value.name},
+      'habits': habits.map((h) => h.toJson()).toList(),
+    };
+    return const JsonEncoder.withIndent('  ').convert(payload);
   }
 }
