@@ -44,7 +44,7 @@ class HabitStreakApp extends StatelessWidget {
             );
 
             return MaterialApp(
-              title: 'Habit Streak',
+              title: 'FIDALA App',
               debugShowCheckedModeBanner: false,
               themeMode: settings.themeMode,
               theme: HabitPalette.buildTheme(
